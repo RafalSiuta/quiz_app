@@ -140,18 +140,34 @@ class _HomePageState extends State<HomePage> {
                       }),
                     );
                   },
-                  child: Card(
-                    child: Stack(children:[
-                      Image(image: AssetImage(menu[index].imgPath!)),
-                      Align(
-                          alignment: Alignment.bottomCenter,
-                          child: Padding(
-                            padding: const EdgeInsets.all(5.0),
-                            child: Text(menu[index].title!, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.black, )),
-                          )),
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: Container(
+                      width: MediaQuery.of(context).size.width,
+                      height:  MediaQuery.of(context).size.height,
+                      decoration: BoxDecoration(
+                        image:  DecorationImage(image:  AssetImage(menu[index].imgPath!), fit: BoxFit.fill),
+                        color: Colors.white70,
+                        borderRadius: BorderRadius.all(Radius.circular(15.0)),
+                        boxShadow: <BoxShadow>[
+                          BoxShadow(color: Colors.black38.withValues(alpha: 0.1), blurRadius: 1,spreadRadius: 1,offset: Offset(0.2, 0.2))
+                        ]
+
+                      ),
+                      child: Stack(children:[
+                        // Image(
+                        //     fit:BoxFit.fill,
+                        //     image: AssetImage(menu[index].imgPath!)),
+                        Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Padding(
+                              padding: const EdgeInsets.all(5.0),
+                              child: Text(menu[index].title!, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.black, )),
+                            )),
 
 
-                    ], ),
+                      ], ),
+                    ),
                   ),
                 );
             })
